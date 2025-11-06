@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. Carltz Librairie - Vos livres préférés</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Modal de Connexion -->
+    <div id="loginModal" class="modal active">
+        <div class="modal-content">
+            <div class="login-container">
+                <div class="login-header">
+                    <i class="fas fa-book-open"></i>
+                    <h1>M. Carltz Librairie</h1>
+                    <p>Bienvenue dans votre univers littéraire</p>
+                </div>
+                <button id="googleSignIn" class="google-btn">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                    Se connecter avec Google
+                </button>
+                <div class="divider">
+                    <span>ou</span>
+                </div>
+                <form id="emailLoginForm">
+                    <input type="email" placeholder="Votre adresse Gmail" required>
+                    <input type="password" placeholder="Mot de passe" required>
+                    <button type="submit" class="email-btn">Se connecter</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-book-open"></i>
+                <span>M. Carltz Librairie</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-category="all">
+                    <i class="fas fa-home"></i> Accueil
+                </a>
+                <a href="#" class="nav-link" data-category="poemes">
+                    <i class="fas fa-feather-alt"></i> Poèmes
+                </a>
+                <a href="#" class="nav-link" data-category="romans">
+                    <i class="fas fa-book"></i> Romans
+                </a>
+                <a href="#" class="nav-link" data-category="thrillers">
+                    <i class="fas fa-mask"></i> Thrillers
+                </a>
+            </div>
+            <div class="nav-actions">
+                <button class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Découvrez l'univers de M. Carltz</h1>
+            <p class="hero-subtitle">Une collection unique de poèmes, romans et thrillers</p>
+            <button class="hero-btn">Explorer la collection</button>
+        </div>
+    </section>
+
+    <!-- Filtres -->
+    <section class="filters">
+        <div class="container">
+            <h2 class="section-title">Notre Collection</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-th"></i> Tous les livres
+                </button>
+                <button class="filter-btn" data-filter="poemes">
+                    <i class="fas fa-feather-alt"></i> Poèmes
+                </button>
+                <button class="filter-btn" data-filter="romans">
+                    <i class="fas fa-book"></i> Romans
+                </button>
+                <button class="filter-btn" data-filter="thrillers">
+                    <i class="fas fa-mask"></i> Thrillers
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalogue de Livres -->
+    <section class="books-section">
+        <div class="container">
+            <div id="booksGrid" class="books-grid">
+                <!-- Les livres seront générés dynamiquement -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Panier -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-shopping-cart"></i> Mon Panier</h2>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-total">
+                <h3>Total: <span id="totalPrice">0.00 $</span></h3>
+            </div>
+            <button id="checkoutBtn" class="checkout-btn">
+                <i class="fas fa-credit-card"></i> Procéder au paiement
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Paiement -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content payment-modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-credit-card"></i> Paiement Sécurisé</h2>
+            <form id="paymentForm">
+                <div class="payment-methods">
+                    <label class="payment-method">
+                        <input type="radio" name="cardType" value="visa" checked>
+                        <i class="fab fa-cc-visa"></i> Visa
+                    </label>
+                    <label class="payment-method">
+                        <input type="radio" name="cardType" value="mastercard">
+                        <i class="fab fa-cc-mastercard"></i> Mastercard
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Numéro de carte</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date d'expiration</label>
+                        <input type="text" id="expiryDate" placeholder="MM/AA" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" id="cvv" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Nom sur la carte</label>
+                    <input type="text" id="cardName" placeholder="Nom complet" required>
+                </div>
+                <div class="payment-total">
+                    <h3>Montant à payer: <span id="paymentTotal">0.00 $</span></h3>
+                </div>
+                <button type="submit" class="pay-btn">
+                    <i class="fas fa-lock"></i> Payer maintenant
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-book-open"></i> M. Carltz Librairie</h3>
+                    <p>Votre destination pour les meilleurs livres</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#">Accueil</a></li>
+                        <li><a href="#">Poèmes</a></li>
+                        <li><a href="#">Romans</a></li>
+                        <li><a href="#">Thrillers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> mrcarltz@.com</p>
+                    <p><i class="fas fa-phone"></i> +509 46 92 2569</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy;2024 M. Carltz Librairie. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
